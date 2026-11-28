@@ -107,35 +107,225 @@ export function CreateEXP({ onSuccess, existing, onCancel }) {
         }
     };
 
-    return (
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3 max-w-md p-4 bg-white shadow rounded">
-            <h2 className="text-xl font-bold">{editing ? "Edit Experience" : "Create Experience"}</h2>
+   return (
+    <form
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-5 max-w-3xl p-5 bg-white border rounded-xl shadow-sm"
+    >
+        <div className="border-b pb-4">
+            <h2 className="text-xl font-bold">
+                {editing ? "Edit Experience" : "Create Experience"}
+            </h2>
+            <p className="text-sm text-gray-500 mt-1">
+                {editing
+                    ? "Update the content, media, and settings for this experience."
+                    : "Add a new project or work experience."}
+            </p>
+        </div>
 
-            <input type="text" placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} required />
-            <input type="text" placeholder="Subtitle" value={subtitle} onChange={(e) => setSubtitle(e.target.value)} required />
+        {/* 1. BASIC INFORMATION */}
+        <section className="space-y-3">
+            <div className="border-b pb-2">
+                <h3 className="font-semibold text-gray-900">01. Basic Information</h3>
+                <p className="text-xs text-gray-500">
+                    Main information displayed on the experience card.
+                </p>
+            </div>
 
-            <textarea placeholder="Summary" value={summary} onChange={(e) => setSummary(e.target.value)} required />
-            <textarea placeholder="Details" value={details} onChange={(e) => setDetails(e.target.value)} />
-            <textarea placeholder="Overview" rows={4} value={overview} onChange={(e) => setOverview(e.target.value)} />
-            <textarea placeholder="My contribution (one per line)" rows={4} value={contributions} onChange={(e) => setContributions(e.target.value)} />
-            <textarea placeholder="Key features (one per line)" rows={4} value={keyFeatures} onChange={(e) => setKeyFeatures(e.target.value)} />
-            <textarea placeholder="Technical implementation" rows={5} value={techImpl} onChange={(e) => setTechImpl(e.target.value)} />
-            <textarea placeholder="Engineering challenges (one per line)" rows={4} value={challenges} onChange={(e) => setChallenges(e.target.value)} />
-            <textarea placeholder="Known limitations (one per line)" rows={4} value={limitations} onChange={(e) => setLimitations(e.target.value)} />
+            <div>
+                <label className="block text-sm font-medium mb-1">Title</label>
+                <input
+                    type="text"
+                    placeholder="Project or company name"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    required
+                    className="w-full rounded border p-2"
+                />
+            </div>
 
-            <input type="text" placeholder="Stack (comma separated)" value={stack} onChange={(e) => setStack(e.target.value)} required />
-            <input type="text" placeholder="E.g Full stack Development" value={footerleft} onChange={(e) => setFooterleft(e.target.value)} />
+            <div>
+                <label className="block text-sm font-medium mb-1">Subtitle</label>
+                <input
+                    type="text"
+                    placeholder="Role or short headline"
+                    value={subtitle}
+                    onChange={(e) => setSubtitle(e.target.value)}
+                    required
+                    className="w-full rounded border p-2"
+                />
+            </div>
 
-            {/* Image Upload Input (Available for both Create and Edit) */}
-            <div className="flex flex-col gap-1">
-                <label className="text-xs text-gray-500 font-semibold">
-                    {editing ? "Change Image (Optional)" : "Upload Image File"}
+            <div>
+                <label className="block text-sm font-medium mb-1">Summary</label>
+                <textarea
+                    placeholder="Short introduction"
+                    value={summary}
+                    onChange={(e) => setSummary(e.target.value)}
+                    required
+                    rows={3}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+        </section>
+
+        {/* 2. PROJECT CONTENT */}
+        <section className="space-y-3">
+            <div className="border-b pb-2">
+                <h3 className="font-semibold text-gray-900">02. Project Content</h3>
+                <p className="text-xs text-gray-500">
+                    Detailed written content shown when someone explores the project.
+                </p>
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Details</label>
+                <textarea
+                    placeholder="Detailed project description"
+                    value={details}
+                    onChange={(e) => setDetails(e.target.value)}
+                    rows={5}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Overview</label>
+                <textarea
+                    placeholder="Project overview"
+                    value={overview}
+                    onChange={(e) => setOverview(e.target.value)}
+                    rows={5}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">
+                    My Contributions
+                </label>
+                <p className="text-xs text-gray-500 mb-1">
+                    Enter one contribution per line.
+                </p>
+                <textarea
+                    placeholder="Designed the architecture&#10;Built the frontend&#10;Implemented the API"
+                    value={contributions}
+                    onChange={(e) => setContributions(e.target.value)}
+                    rows={5}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Key Features</label>
+                <p className="text-xs text-gray-500 mb-1">
+                    Enter one feature per line.
+                </p>
+                <textarea
+                    placeholder="Authentication&#10;Dashboard&#10;Analytics"
+                    value={keyFeatures}
+                    onChange={(e) => setKeyFeatures(e.target.value)}
+                    rows={5}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+        </section>
+
+        {/* 3. TECHNICAL INFORMATION */}
+        <section className="space-y-3">
+            <div className="border-b pb-2">
+                <h3 className="font-semibold text-gray-900">03. Technical Information</h3>
+                <p className="text-xs text-gray-500">
+                    Technologies, architecture, and implementation details.
+                </p>
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">
+                    Technical Implementation
+                </label>
+                <textarea
+                    placeholder="Explain how the project was technically implemented."
+                    value={techImpl}
+                    onChange={(e) => setTechImpl(e.target.value)}
+                    rows={6}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Tech Stack</label>
+                <input
+                    type="text"
+                    placeholder="Next.js, React, Supabase, TypeScript"
+                    value={stack}
+                    onChange={(e) => setStack(e.target.value)}
+                    required
+                    className="w-full rounded border p-2"
+                />
+            </div>
+        </section>
+
+        {/* 4. CHALLENGES & LIMITATIONS */}
+        <section className="space-y-3">
+            <div className="border-b pb-2">
+                <h3 className="font-semibold text-gray-900">04. Challenges & Limitations</h3>
+                <p className="text-xs text-gray-500">
+                    Engineering challenges encountered and known limitations.
+                </p>
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">
+                    Engineering Challenges
+                </label>
+                <textarea
+                    placeholder="One challenge per line"
+                    value={challenges}
+                    onChange={(e) => setChallenges(e.target.value)}
+                    rows={4}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">
+                    Known Limitations
+                </label>
+                <textarea
+                    placeholder="One limitation per line"
+                    value={limitations}
+                    onChange={(e) => setLimitations(e.target.value)}
+                    rows={4}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+        </section>
+
+        {/* 5. MEDIA */}
+        <section className="space-y-3">
+            <div className="border-b pb-2">
+                <h3 className="font-semibold text-gray-900">05. Media & Images</h3>
+                <p className="text-xs text-gray-500">
+                    Manage the cover image and project gallery.
+                </p>
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">
+                    Cover Image
                 </label>
 
-                {editing && existing?.img && (
-                    <div className="flex items-center gap-2 mb-1">
-                        <img src={existing.img} alt="Current" className="h-10 w-16 object-cover rounded border" />
-                        <span className="text-xs text-gray-400">Current image will be kept if no new file is chosen.</span>
+                {editing && existing?.img && !imgFile && (
+                    <div className="mb-2">
+                        <img
+                            src={existing.img}
+                            alt="Current cover"
+                            className="w-full max-h-48 object-cover rounded border"
+                        />
+                        <p className="text-xs text-gray-500 mt-1">
+                            Current image. It will remain unless you choose a replacement.
+                        </p>
                     </div>
                 )}
 
@@ -143,25 +333,41 @@ export function CreateEXP({ onSuccess, existing, onCancel }) {
                     type="file"
                     accept="image/*"
                     onChange={(e) => setImgFile(e.target.files[0])}
-                    required={!editing} // Required only on create, optional on edit
+                    required={!editing}
+                    className="w-full text-sm"
                 />
-            </div>
-            <label className="text-xs font-semibold text-gray-500">Project date</label>
-            <input type="date" value={projectDate} onChange={(e) => setProjectDate(e.target.value)} />
 
-            <div className="flex flex-col gap-1">
-                <label className="text-xs font-semibold text-gray-500">Gallery images (optional, pick several)</label>
+                {imgFile && (
+                    <p className="mt-1 text-xs text-green-600">
+                        New cover image selected: {imgFile.name}
+                    </p>
+                )}
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">
+                    Gallery Images
+                </label>
+                <p className="text-xs text-gray-500 mb-2">
+                    Remove existing images or add more images to the gallery.
+                </p>
 
                 {keptImages.length > 0 && (
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-3 mb-3">
                         {keptImages.map((url) => (
                             <div key={url} className="relative">
-                                <img src={url} alt="" className="h-14 w-20 rounded border object-cover" />
+                                <img
+                                    src={url}
+                                    alt="Gallery image"
+                                    className="h-20 w-28 rounded border object-cover"
+                                />
                                 <button
                                     type="button"
-                                    onClick={() => setKeptImages(keptImages.filter((u) => u !== url))}
-                                    className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-red-500 text-xs text-white"
-                                    aria-label="Remove image"
+                                    onClick={() =>
+                                        setKeptImages(keptImages.filter((u) => u !== url))
+                                    }
+                                    className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-white"
+                                    aria-label="Remove gallery image"
                                 >
                                     ×
                                 </button>
@@ -175,38 +381,130 @@ export function CreateEXP({ onSuccess, existing, onCancel }) {
                     accept="image/*"
                     multiple
                     onChange={(e) => setNewFiles(Array.from(e.target.files))}
+                    className="w-full text-sm"
                 />
-                {newFiles.length > 0 && <span className="text-xs text-gray-400">{newFiles.length} new image(s) will be added.</span>}
-            </div>
 
-            <select value={mode} onChange={(e) => setMode(e.target.value)}>
-                <option value="work">Work</option>
-                <option value="project">Project</option>
-            </select>
-
-            <input type="text" placeholder="Status of project" value={status} onChange={(e) => setStatus(e.target.value)} />
-            <input
-                type="number"
-                placeholder="Display order (1 = first)"
-                value={displayOrder}
-                onChange={(e) => setDisplayOrder(e.target.value)}
-            />
-            <input type="text" placeholder="Link" value={href} onChange={(e) => setHref(e.target.value)} />
-
-            <div className="flex gap-2">
-                <button type="submit" disabled={loading} className="flex-1 bg-blue-500 text-white p-2 rounded hover:bg-blue-600">
-                    {loading ? (editing ? "Saving..." : "Submitting...") : editing ? "Save changes" : "Submit Experience"}
-                </button>
-                {editing && (
-                    <button type="button" onClick={onCancel} className="rounded border px-4 hover:bg-gray-100">
-                        Cancel
-                    </button>
+                {newFiles.length > 0 && (
+                    <p className="mt-1 text-xs text-green-600">
+                        {newFiles.length} new image(s) selected.
+                    </p>
                 )}
             </div>
-            {error && <p className="text-red-500 mt-2">{error}</p>}
-        </form>
-    );
-}
+        </section>
+
+        {/* 6. PROJECT SETTINGS */}
+        <section className="space-y-3">
+            <div className="border-b pb-2">
+                <h3 className="font-semibold text-gray-900">06. Project Settings</h3>
+                <p className="text-xs text-gray-500">
+                    Control how this experience is categorized and displayed.
+                </p>
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Category</label>
+                <select
+                    value={mode}
+                    onChange={(e) => setMode(e.target.value)}
+                    className="w-full rounded border p-2"
+                >
+                    <option value="work">Work</option>
+                    <option value="project">Project</option>
+                </select>
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Status</label>
+                <input
+                    type="text"
+                    placeholder="Completed, In progress, etc."
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value)}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Project Date</label>
+                <input
+                    type="date"
+                    value={projectDate}
+                    onChange={(e) => setProjectDate(e.target.value)}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Display Order</label>
+                <input
+                    type="number"
+                    placeholder="1 = first"
+                    value={displayOrder}
+                    onChange={(e) => setDisplayOrder(e.target.value)}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">Project Link</label>
+                <input
+                    type="text"
+                    placeholder="https://example.com"
+                    value={href}
+                    onChange={(e) => setHref(e.target.value)}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-1">
+                    Footer Label
+                </label>
+                <input
+                    type="text"
+                    placeholder="e.g. Full Stack Development"
+                    value={footerleft}
+                    onChange={(e) => setFooterleft(e.target.value)}
+                    className="w-full rounded border p-2"
+                />
+            </div>
+        </section>
+
+        {/* ACTIONS */}
+        <div className="flex gap-2 border-t pt-4">
+            <button
+                type="submit"
+                disabled={loading}
+                className="flex-1 rounded bg-blue-500 p-3 font-medium text-white hover:bg-blue-600 disabled:opacity-50"
+            >
+                {loading
+                    ? editing
+                        ? "Saving changes..."
+                        : "Submitting..."
+                    : editing
+                        ? "Save Changes"
+                        : "Create Experience"}
+            </button>
+
+            {editing && (
+                <button
+                    type="button"
+                    onClick={onCancel}
+                    className="rounded border px-5 hover:bg-gray-100"
+                >
+                    Cancel
+                </button>
+            )}
+        </div>
+
+        {error && (
+            <p className="rounded bg-red-50 p-3 text-sm text-red-600">
+                {error}
+            </p>
+        )}
+    </form>
+);
+ }
 
 export function CreateSkill({ onSuccess }) {
     const [name, setName] = useState("");

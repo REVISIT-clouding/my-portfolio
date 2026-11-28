@@ -1011,7 +1011,7 @@ useEffect(() => {
        bg-[linear-gradient(to_right,rgba(0,0,0,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.15)_1px,transparent_1px)]
         bg-[size:40px_40px]
         [-webkit-mask-image:linear-gradient(to_bottom,black_60%,transparent)]
-        [mask-image:linear-gradient(to_bottom,black_60%,transparent)]"
+        [mask-image:linear-gradient(to_bottom,blackN_60%,transparent)]"
 />
 
                 <Wrap>
